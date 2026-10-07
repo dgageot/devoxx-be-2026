@@ -676,6 +676,9 @@ docker agent run agents/16-tournament.yaml "Run the local tournament devoxx-cup 
 
 The arena page shows a tennis-style bracket: seeds 1–2, 3–4, and so on; adjacent
 winners meet until the final. Thirty-one matches across five rounds are automatic.
+First-round pairs play as their entries arrive; each later round waits until every
+match in the preceding round has been judged. No branch can reach the semifinals
+while first-round matches are still waiting.
 A combat draw stays a draw; the lower original seed advances as the published
 bracket tie-break. Tournament entries/results are separate from the earlier
 round-robin standings. IDs are fixed before players arrive, retries cannot change

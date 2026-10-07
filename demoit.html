@@ -24,7 +24,7 @@
 <h1>The model is not the product</h1>
 <p class="subtitle">AI Agents are not all Coding Agents</p>
 <blockquote>I hear a lot: “For our [...] agent, we are going to use Claude”</blockquote>
-<div class="cards">
+<div class="cards model-comparison">
     <article>
         <h3>Coding Agent</h3>
         <p>Broad tasks</p>
@@ -45,7 +45,7 @@
 
 <h1>David Gageot</h1>
 <p class="subtitle">Senior Principal Engineer at Docker</p>
-<div class="cards">
+<div class="cards speaker-profile">
     <article>
         <h3>Working on <code>docker-agent</code></h3>
         <p>At the core of this presentation</p>
@@ -68,7 +68,7 @@
   Quickly create specialized and affordable AI agents:
 </strong>
 
-<ul>
+<ul class="feature-grid">
   <li>Get started in seconds</li>
   <li>Iterate quickly</li>
   <li>Adapt to your needs</li>
@@ -99,7 +99,7 @@
 <p class="subtitle">Instructions set the behavior</p>
 <split-view>
     <source-code folder="agents" files="01-pirate.yaml" start-lines="4" end-lines="4"></source-code>
-    <web-term path="agents" command="docker agent run --lean 01-pirate.yaml"></web-term>
+    <web-term path="agents" command="docker agent run 01-pirate.yaml"></web-term>
 </split-view>
 
 ---
@@ -120,7 +120,7 @@ Standalone: <code>docker-agent</code> or docker CLI plugin: <code>docker agent</
 <p class="kicker"><span class="stage">01</span>Build</p>
 <h1>You do need a model</h1>
 <p class="subtitle">Choose how your agent connects to at least one model</p>
-<div class="cards">
+<div class="cards connection-options">
     <article>
         <h3>Provider credentials</h3>
         <p>Connect directly to a supported provider</p>
@@ -157,7 +157,7 @@ Standalone: <code>docker-agent</code> or docker CLI plugin: <code>docker agent</
 <p class="subtitle">Watch out for the cost</p>
 <split-view>
     <source-code folder="agents" files="02-polite.yaml" start-lines="4" end-lines="6"></source-code>
-    <web-term path="agents" command="docker agent run --lean 02-polite.yaml &quot;we need this thing fixed asap its broken again&quot;"></web-term>
+    <web-term path="agents" command="docker agent run 02-polite.yaml &quot;we need this thing fixed asap its broken again&quot;"></web-term>
 </split-view>
 
 ---
@@ -177,7 +177,9 @@ Standalone: <code>docker-agent</code> or docker CLI plugin: <code>docker agent</
 </div>
 <pre class="command">docker agent run 02-polite.yaml
 docker agent run --exec 02-polite.yaml &quot;Make this clearer&quot;
-echo &quot;Make this clearer&quot; | docker agent run --exec 02-polite.yaml -</pre>
+echo &quot;Make this clearer&quot; | docker agent run --exec 02-polite.yaml -
+docker agent serve chat 02-polite.yaml
+</pre>
 <p class="takeaway">Same YAML. Let's try it without the TUI.</p>
 
 ---
@@ -186,7 +188,7 @@ echo &quot;Make this clearer&quot; | docker agent run --exec 02-polite.yaml -</p
 <h1>One agent. Several interfaces.</h1>
 <p class="subtitle">The same YAML works interactively, headlessly, over HTTP and more</p>
 <split-view>
-    <web-term path="agents" command="docker agent run 02-polite.yaml &quot;Make this clearer&quot;"></web-term>
+    <web-term path="agents" command="docker agent run --exec 02-polite.yaml &quot;Make this clearer&quot;"></web-term>
 </split-view>
 
 ---
@@ -208,7 +210,7 @@ echo &quot;Make this clearer&quot; | docker agent run --exec 02-polite.yaml -</p
 <p class="kicker"><span class="stage">02</span>Connect</p>
 <h1>Pokemon Arena</h1>
 <p class="subtitle">Two existing services. One agent to create.</p>
-<div class="cards">
+<div class="cards arena-services">
     <article><h3>Pokémon catalog</h3><p>Species, types and stats</p></article>
     <article><h3>Arena backend</h3><p>Practice and judge matches</p></article>
     <article><h3>Our agent</h3><p>Build and test a team</p></article>
@@ -239,7 +241,7 @@ echo &quot;Make this clearer&quot; | docker agent run --exec 02-polite.yaml -</p
 <p class="kicker"><span class="stage">02</span>Connect</p>
 <h1>One toolset. One job.</h1>
 <p class="subtitle">Many built-in toolset types are available</p>
-<table><thead><tr><th>Toolset</th><th>Job</th></tr></thead><tbody><tr><td>OpenAPI</td><td>Species inventory and stats</td></tr><tr><td>Script</td><td>Draw a random number locally</td></tr><tr><td>Filesystem</td><td>Read strategy guidelines</td></tr><tr><td>API</td><td>Practice and compete</td></tr></tbody></table>
+<table class="toolset-catalog"><thead><tr><th>Toolset</th><th>Job</th></tr></thead><tbody><tr><td>OpenAPI</td><td>Species inventory and stats</td></tr><tr><td>Script</td><td>Draw a random number locally</td></tr><tr><td>Filesystem</td><td>Read strategy guidelines</td></tr><tr><td>API</td><td>Practice and compete</td></tr></tbody></table>
 
 <a href="https://docker.github.io/docker-agent/tools/file/">
     <img id="qr" src="/qrcode?url=https://docker.github.io/docker-agent/tools/file/" />
@@ -281,7 +283,7 @@ echo &quot;Make this clearer&quot; | docker agent run --exec 02-polite.yaml -</p
 <p class="kicker"><span class="stage">02</span>Connect</p>
 <h1>Call the business API with curl</h1>
 <p class="subtitle">A fixed illustrative team. No agent or model involved</p>
-<split-view>
+<split-view class="api-call">
     <div>
         <h3>POST /spar</h3>
         <p><code>challenge_id</code>: water-budget</p>
@@ -302,7 +304,6 @@ echo &quot;Make this clearer&quot; | docker agent run --exec 02-polite.yaml -</p
     <source-code folder="agents" files="10-sparring.yaml" start-lines="" end-lines="" focus-lines="37-60"></source-code>
     <web-term path="." command="docker agent run agents/10-sparring.yaml &quot;Build a team for water-budget and spar with that same team against beginner.&quot;"></web-term>
 </split-view>
-<p class="takeaway">One scoped HTTP tool—no OpenAPI spec needed.</p>
 
 ---
 
@@ -383,7 +384,7 @@ echo &quot;Make this clearer&quot; | docker agent run --exec 02-polite.yaml -</p
 <p class="kicker"><span class="stage">04</span>Serve</p>
 <h1>Expose the team builder as a service</h1>
 <p class="subtitle">One single-agent builder.</p>
-<div class="cards">
+<div class="cards service-entry">
     <article><h3>An application</h3><p>OpenAI-compatible HTTP / 8080</p><p>Request → result</p></article>
 </div>
 <p>The existing arena backend stays on 8090.</p>
@@ -497,28 +498,20 @@ echo &quot;Make this clearer&quot; | docker agent run --exec 02-polite.yaml -</p
 ---
 
 <p class="kicker"><span class="stage">04</span>Serve</p>
-<h1>Submit Agent A's team</h1>
-<p class="subtitle">1/2 - Build → confirm → seal</p>
+<h1>Submit team A and team B</h1>
+<p class="subtitle">Build → confirm → seal</p>
 <split-view>
     <web-browser src="http://127.0.0.1:8090/#arena"></web-browser>
-    <web-term path="." command="docker agent run --safety strict agents/15-arena.yaml &quot;Build for the water-budget challenge and enter a local match as agent-a. Submit the team; let the arena handle the match.&quot;"></web-term>
-</split-view>
-
----
-
-<p class="kicker"><span class="stage">04</span>Serve</p>
-<h1>Submit Agent B's team</h1>
-<p class="subtitle">2/2 - Seal the second entry → automatic fight</p>
-<split-view>
-    <web-browser src="http://127.0.0.1:8090/#arena"></web-browser>
-    <web-term path="." command="docker agent run --safety strict agents/15-arena.yaml --flavor type-aware &quot;Build for the water-budget challenge and enter a local match as agent-b. Submit the team; let the arena handle the match.&quot;"></web-term>
+    <div class="terminal-stack">
+        <web-term path="." command="docker agent run --safety strict agents/15-arena.yaml &quot;Build for the water-budget challenge and enter a local match as agent-a. Submit the team; let the arena handle the match.&quot;"></web-term>
+        <web-term path="." command="docker agent run --safety strict agents/15-arena.yaml &quot;Build for the water-budget challenge and enter a local match as agent-b. Submit the team; let the arena handle the match.&quot;"></web-term>
+    </div>
 </split-view>
 
 ---
 
 <p class="kicker"><span class="stage">04</span>Serve</p>
 <h1>32 players. One champion.</h1>
-<p class="subtitle">Fast Luna players: 99/100 fixture-legal proposals, median 10.2s. Entries remain backend-validated.</p>
 
 <split-view>
     <web-browser src="http://127.0.0.1:8090/#tournaments"></web-browser>
@@ -530,7 +523,7 @@ echo &quot;Make this clearer&quot; | docker agent run --exec 02-polite.yaml -</p
 <p class="kicker"><span class="stage">05</span>Take it home</p>
 <h1>Pokémon today. Your business tomorrow.</h1>
 <p class="subtitle">Build → measure → improve → serve</p>
-<div class="cards">
+<div class="cards closing-cards">
     <article><h3>Your facts</h3><p>Existing data and services</p></article>
     <article><h3>Your quality bar</h3><p>Repeatable checks</p></article>
     <article><h3>Your users</h3><p>A useful capability</p></article>

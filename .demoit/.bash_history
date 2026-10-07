@@ -1,7 +1,7 @@
-docker agent run  --lean 01-pirate.yaml
+docker agent run 01-pirate.yaml
 docker agent run --model=anthropic/claude-haiku-4-5 default
 docker agent doctor
-docker agent run --lean 02-polite.yaml "we need this thing fixed asap its broken again"
+docker agent run 02-polite.yaml "we need this thing fixed asap its broken again"
 docker agent run 02-polite.yaml
 docker agent run --exec 02-polite.yaml "Make this clearer"
 echo "Make this clearer" | docker agent run --exec 02-polite.yaml -
@@ -35,7 +35,6 @@ python3 scripts/api_client.py
 python3 scripts/trace_viewer.py
 OTEL_EXPORTER_OTLP_ENDPOINT=http://127.0.0.1:4318 OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT=false docker agent serve chat agents/13-service.yaml --listen 127.0.0.1:8082 --otel
 python3 scripts/api_client.py --url http://127.0.0.1:8082
-docker agent serve mcp agents/13-service.yaml --http --listen 127.0.0.1:8081
 docker agent run --exec agents/14-mcp-client.yaml "Propose a team for water-budget."
 OPENAI_API_KEY='op://Team AI Agent/cagent-proxy/OPENAI_API_KEY' op run -- docker compose --env-file /dev/null up --no-build --pull never
 python3 scripts/api_client.py

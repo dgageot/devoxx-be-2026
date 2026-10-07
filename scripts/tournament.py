@@ -99,6 +99,9 @@ class Tournaments:
                 match.update(result)
                 match.update(status="judged", winner=winner,
                              tiebreak="lower-seed" if result["outcome"] == "draw" else None)
+            # Finish the entire round before advancing any branch of the bracket.
+            if any(match["status"] != "judged" for match in round_["matches"]):
+                break
 
     def _receipt(self, tournament, agent_id):
         return {"tournament_id": tournament["tournament_id"], "agent_id": agent_id,
